@@ -1,7 +1,14 @@
 {
-  "version": "3.1.0",
+  "version": "3.2.0",
   "updated": "2026-12-07",
   "author": "袁六伟 · 台州汇芯（公众号/视频号：袁六伟）",
+  "cliche_blacklist": [
+    "发光蓝大脑",
+    "头顶亮灯泡",
+    "漫天飞舞钞票",
+    "普通霓虹上升箭头",
+    "廉价全息投影粒子"
+  ],
   "squads": {
     "A": {
       "name": "国际现代主义与先锋平面",
@@ -42,11 +49,11 @@
     {"id": "risograph-overprint", "index": 17, "squad": "C", "name": "孔版丝网红蓝套印", "inspiration": "Risograph 荧光红 × 钴蓝错位叠印版画质感", "tracks": ["认知哲思", "心理科普", "口播", "人文故事"], "allow_portrait": false, "theme": "light", "accent": "#FF2E63", "secondary": "#1D4ED8", "bg_prompt_template": "Grainy Risograph two-color screen print artwork in fluorescent pink-red and cobalt blue on warm paper for {topic}, NO TEXT, NO FACES, 16:9"},
     {"id": "layered-papercraft", "index": 18, "squad": "C", "name": "立体多层纸艺影箱", "inspiration": "Twitter @ai_goge #21 多层立体剪纸景深阴影", "tracks": ["心理科普", "人文故事", "认知哲思", "数据科普"], "allow_portrait": false, "theme": "light", "accent": "#C8102E", "secondary": "#1E3A5F", "bg_prompt_template": "Multi-layered paper-cut shadowbox diorama in ivory, navy blue and crimson cardstock with realistic drop shadows for {topic}, NO TEXT, NO FACES, 16:9"},
 
-    {"id": "data-shatter-axis", "index": 19, "squad": "D", "name": "捅穿天花板巨型坐标", "inspiration": "PolyMatter / Vox 垂直捅穿顶边的红金能量坐标", "tracks": ["数据科普", "AI热点", "财经趋势"], "allow_portrait": false, "theme": "dark", "accent": "#FF2A4B", "secondary": "#F3C669", "bg_prompt_template": "Dark scientific telemetry grid with a blazing crimson exponential curve shooting past the top frame for {topic}, NO TEXT, NO FACES, 16:9"},
-    {"id": "terminal-hacker-cli", "index": 20, "squad": "D", "name": "极客黑客终端窗口", "inspiration": "macOS 暗黑命令行终端 × 荧光绿代码流", "tracks": ["软件教程", "AI测评", "AI热点", "硬科技"], "allow_portrait": false, "theme": "dark", "accent": "#22C55E", "secondary": "#38BDF8", "bg_prompt_template": "Sleek dark developer terminal screen glow with subtle matrix green reflections on matte dark desk for {topic}, NO TEXT, NO FACES, 16:9"},
-    {"id": "bloomberg-pro-desk", "index": 21, "squad": "D", "name": "彭博深蓝金财经大屏", "inspiration": "Bloomberg 深海军蓝 × 鎏金柱状图与行情条", "tracks": ["财经趋势", "商战深扒", "AI热点"], "allow_portrait": false, "theme": "dark", "accent": "#F5B73B", "secondary": "#38BDF8", "bg_prompt_template": "Wall Street institutional dark navy and gold blurred financial chart backdrop for {topic}, NO TEXT, NO FACES, 16:9"},
-    {"id": "bento-apple-grid", "index": 22, "squad": "D", "name": "Apple发布会Bento魔方", "inspiration": "Apple Keynote 5 格不规则 Bento 信息魔方卡片", "tracks": ["AI测评", "软件教程", "宣传片", "AI热点"], "allow_portrait": false, "theme": "dark", "accent": "#FF2A4B", "secondary": "#60A5FA", "bg_prompt_template": "Apple keynote style sleek dark obsidian glass gradient with subtle crimson and sapphire rim lighting for {topic}, NO TEXT, NO FACES, 16:9"},
-    {"id": "before-after-lightning", "index": 23, "squad": "D", "name": "极端反差斜切对决", "inspiration": "左冷灰痛点 × 右猩红爽点闪电劈屏对比", "tracks": ["软件教程", "AI测评", "宣传片", "带货转化", "口播"], "allow_portrait": false, "theme": "dark", "accent": "#E61938", "secondary": "#94A3B8", "bg_prompt_template": "Dramatic split screen left cold desaturated storm vs right radiant crimson energy beam for {topic}, NO TEXT, NO FACES, 16:9"},
+    {"id": "gbro-giant-desk", "index": 19, "squad": "D", "name": "巨人俯视微缩工位", "inspiration": "吸收 gbro-cover-design：本人俯视微缩电脑工位 + 头后超粗黑字 + 亮黄警示标签", "tracks": ["软件教程", "AI测评", "宣传片", "公司教程"], "allow_portrait": true, "theme": "dark", "accent": "#FACC15", "secondary": "#E61938", "bg_prompt_template": "3:4 vertical macro photography, giant creator leaning down with magnifying glass inspecting a miniature white office desk with tiny glowing monitors and cute agent workers, clean dark upper space for bold headline, NO TEXT, 3:4"},
+    {"id": "gbro-dual-cards", "index": 20, "squad": "D", "name": "手举双卡近大远小对比", "inspiration": "吸收 gbro-cover-design：左手暗灰痛点小卡 vs 右手亮彩结果大卡推向镜头", "tracks": ["软件教程", "AI测评", "带货转化", "口播", "公司教程"], "allow_portrait": true, "theme": "dark", "accent": "#E61938", "secondary": "#FACC15", "bg_prompt_template": "3:4 vertical portrait, creator holding two physical cards in forced perspective, left small crumpled dark card vs right large vibrant clean card pushed toward camera, NO READABLE TEXT, 3:4"},
+    {"id": "terminal-hacker-cli", "index": 21, "squad": "D", "name": "极客黑客终端窗口", "inspiration": "macOS 暗黑命令行终端 × 荧光绿代码流", "tracks": ["软件教程", "AI测评", "AI热点", "硬科技"], "allow_portrait": false, "theme": "dark", "accent": "#22C55E", "secondary": "#38BDF8", "bg_prompt_template": "Sleek dark developer terminal screen glow with subtle matrix green reflections on matte dark desk for {topic}, NO TEXT, NO FACES, 16:9"},
+    {"id": "bento-apple-grid", "index": 22, "squad": "D", "name": "Apple发布会Bento魔方", "inspiration": "Apple Keynote 5 格不规则 Bento 信息魔方卡片", "tracks": ["AI测评", "软件教程", "宣传片", "AI热点", "公司教程"], "allow_portrait": false, "theme": "dark", "accent": "#FF2A4B", "secondary": "#60A5FA", "bg_prompt_template": "Apple keynote style sleek dark obsidian glass gradient with subtle crimson and sapphire rim lighting for {topic}, NO TEXT, NO FACES, 16:9"},
+    {"id": "gbro-collage-yellow", "index": 23, "squad": "D", "name": "撕纸拼贴黄标大字报", "inspiration": "吸收 gbro + vane：红蓝撕纸撞色肌理 + 亮黄黑字警示条 + 闪电贴纸", "tracks": ["软件教程", "AI测评", "宣传片", "口播", "公司教程"], "allow_portrait": true, "theme": "dark", "accent": "#FDE047", "secondary": "#E61938", "bg_prompt_template": "Tactile ripped-paper collage backdrop in cobalt blue, crimson red and halftone black-and-white textures for {topic}, NO TEXT, NO FACES, 3:4"},
     {"id": "apple-notes-highlighter", "index": 24, "squad": "D", "name": "备忘录荧光笔划重点", "inspiration": "小红书/视频号爆款 iOS 备忘录手写荧光笔划重点", "tracks": ["口播", "软件教程", "心理科普", "带货转化"], "allow_portrait": true, "theme": "light", "accent": "#C8102E", "secondary": "#FACC15", "bg_prompt_template": "Clean warm cream iOS notes paper texture with subtle warm daylight shadow for {topic}, NO TEXT, NO FACES, 16:9"}
   ]
 }

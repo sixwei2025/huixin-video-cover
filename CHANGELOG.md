@@ -15,6 +15,13 @@
 
 All notable changes to **汇芯视频封面工坊 (`huixin-video-cover`)** will be documented in this file.
 
+## [3.2.0] - 2026-12-07
+
+### Added
+- **公司教程 / 本人实操专属三件套（吸收 `gbro-cover-design` + `vane-gpt-image-skills`）**：新增 `#19 gbro-giant-desk`（巨人俯视微缩工位 + 亮黄警示条）、`#20 gbro-dual-cards`（左暗灰痛点小卡 vs 右亮黄结果大卡近大远小对比）、`#23 gbro-collage-yellow`（红蓝撞色撕纸黄标大字报），均原生支持透明去背本人头像与零错字矢量大字。
+- **智能内容调配路由器（`--content "<视频标题/摘要>"`）**：无需记忆风格编号，传入视频内容即可按 5 大内容维度（公司教程实操 / 硬科技科学 / 商战财经 / 人物历史深扒 / 心理人文哲思）自动匹配最适合的 6 套并遵守真人头像边界铁律。
+- **去俗套视觉黑名单（吸收 `ai_goge`）**：在 `presets_v3.json` 中固化禁止「发光蓝大脑、头顶亮灯泡、漫天钞票、廉价全息粒子」等低质符号。
+
 ## [3.1.0] - 2026-12-07
 
 ### Changed (Major Visual Differentiation Overhaul)
