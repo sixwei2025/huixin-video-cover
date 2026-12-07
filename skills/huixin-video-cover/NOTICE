@@ -1,0 +1,16 @@
+汇芯视频封面工坊 v4.0.0
+出品：袁六伟 · 台州汇芯（公众号/视频号：袁六伟）
+
+本次新增排版与渲染代码为原创，使用本仓库 MIT License。
+assets/art/ 的四张无字主题图为本次使用 OpenAI image_gen 生成的原创视觉素材；
+它们是概念插画，不是实拍、软件截图或科学结构示意图。
+
+设计研究（仅借鉴设计原则，未复制代码或图片）：
+- robonuggets/fantastic-posters，MIT：多风格与主题主体的匹配。
+- endritngjelina/Typographic-Poster-Generator，MIT：字体、比例和版式变化。
+- IBM/plex，OFL-1.1：字体家族与字重层级研究；未使用其字体文件。
+具体链接与设计取舍见 references/design-research-v4.md。
+
+新增 Noto Sans SC 与 Noto Serif SC 字体按 SIL Open Font License 1.1 分发，
+版权与许可全文见 assets/fonts/OFL-NotoSansSC.txt、OFL-NotoSerifSC.txt。
+原有 MaShanZheng-Regular.ttf 随历史 v3 预设保留。

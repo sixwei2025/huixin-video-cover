@@ -38,7 +38,6 @@ BRUSH_FONT = ROOT / "assets" / "fonts" / "MaShanZheng-Regular.ttf"
 
 CHROME_CANDIDATES = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/Users/yuanliuwei/.cache/hypit/html-rasterizer/chrome/chrome-headless-shell/mac_arm-152.0.7928.2/chrome-headless-shell-mac-arm64/chrome-headless-shell",
     "/usr/bin/google-chrome",
     "/usr/bin/chromium",
     "/usr/bin/chromium-browser",
@@ -1028,7 +1027,7 @@ def main() -> None:
     else:
         targets = [by_id["sci-3d-molecular"]]
 
-    render_batch(targets, Path(args.out), args)
+    render_batch(targets, Path(args.out).resolve(), args)
 
 
 if __name__ == "__main__":

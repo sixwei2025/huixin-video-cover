@@ -1,167 +1,144 @@
 <div align="center">
 
-<img src="assets/showcase/hero-banner.jpg" alt="汇芯视频封面工坊 v3.0 — 24 套强可视化短视频封面矩阵与双画幅同步渲染引擎" width="100%" />
+<img src="assets/showcase/hero-banner.jpg" alt="汇芯视频封面工坊 · 六类内容设计" width="100%" />
 
-# 汇芯视频封面工坊（24 套千面千骨平面设计矩阵）
-### `huixin-video-cover` · 彻底告别模板同质化！24 套独立平面构图骨相 × 9 秒直出 3:4 与 16:9 双画幅
+# 汇芯视频封面工坊
+### `huixin-video-cover` · 让内容决定设计
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Specification-C8102E?style=flat-square)](https://agentskills.io)
-[![Runtime](https://img.shields.io/badge/Runtime-Python%203%20%C2%B7%20Playwright%20%C2%B7%20Pillow-18181B?style=flat-square)](#二一句话快速开始)
-[![Styles](https://img.shields.io/badge/Cover%20Matrix-24%20Styles%20(4%C3%976)-B45309?style=flat-square)](#一24-套强可视化封面全景画廊与正反对比)
+[![Runtime](https://img.shields.io/badge/Runtime-Python%20%2B%20Chrome-18181B?style=flat-square)](#二一句话快速开始)
+[![Checks](https://img.shields.io/badge/Core%20Rule-Crop%20Safety-B45309?style=flat-square)](#三生成与检查)
 [![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](LICENSE)
 
-> 🔴 **作者：袁六伟 · 台州汇芯**｜一人 AI 公司创业者，学员 7000+，客户 100+，得到 / 华为分享老师  
+> 🔴 **作者：袁六伟 · 台州汇芯**｜一人 AI 公司创业者，学员 7000+，客户 100+，得到 / 华为分享老师
 > 📮 更多 AI 工具实测与自动化实战，关注 **公众号 / 视频号：袁六伟**
 
-**专为抖音、视频号、小红书与 B 站打造的程序化短视频封面引擎。**  
-融合 Twitter/X 高赞多材质封面系统、国际顶流视觉语言（*Nature*、*The Economist*、*Bloomberg*、*Johnny Harris*、*Vox*、*Bento*）与代码级双安全区渲染，把传统“纯黑底贴大字报”升级为 **4 大视觉军团 × 6 套 = 24 套强可视化封面矩阵**，每次渲染同步产出 **3:4 竖版独立封面 (`1080×1440`)** 与 **16:9 第 `0.01s` 居中首帧 (`1920×1080`)**。
+**当前版本 `v4.0.0` · 2026-12-07** · [CHANGELOG](CHANGELOG.md)
 
-```bash
-# 方式 A：通过 skills CLI 一键安装（推荐）
-npx skills add sixwei2025/huixin-video-cover
-
-# 方式 B：克隆仓库
-git clone https://github.com/sixwei2025/huixin-video-cover.git
-```
-
-[24套画廊与对比](#一24-套强可视化封面全景画廊与正反对比) · [一句话快速开始](#二一句话快速开始) · [四步流水线架构](#三流水线架构与自动质检拆解) · [高频翻车点根治](#四高频翻车点根治方案) · [目录结构与边界](#五仓库目录结构与诚实边界)
+[实际成图](#一先看实际成图) · [快速开始](#二一句话快速开始) · [生成与检查](#三生成与检查) · [设计改进](#四这次具体改了什么) · [目录与边界](#五目录与诚实边界)
 
 </div>
 
-## 版本记录
-
-当前版本：`v3.1.0` · 2026-12-07  
-完整变化记录见 [CHANGELOG.md](CHANGELOG.md)。
-
----
-
 ## 新手安装：把链接发给 AI
 
-打开 **WorkBuddy、Codex、Claude Code** 或其他支持技能安装的 AI 智能体，把下面这段话直接发到对话框，让它帮你安装：
+打开 Codex、WorkBuddy 或其他支持本地技能安装的 AI，把下面这段话发给它：
 
 ```text
 帮我安装这个仓库里的技能：
 https://github.com/sixwei2025/huixin-video-cover
 ```
 
-不需要自己先敲安装命令，按 AI 的提示完成即可。安装后可以接着问：“这个技能怎么用？带我给一条 AI 科普视频出 6 套封面对比。”
+安装的是 Skill，运行环境另需 Python、Playwright、Pillow 与 Chrome / Chromium。
 
-> 说明：本仓库为独立开源 **Agent Skill**（MIT 协议），需本机具备 Python 3、Playwright（或系统 Chrome）及 Pillow 环境；不包含桌面端安装包。
+```bash
+npx skills add sixwei2025/huixin-video-cover
+# 或克隆完整项目
+git clone https://github.com/sixwei2025/huixin-video-cover.git
+```
 
----
+## 一、先看实际成图
 
-## 一、24 套强可视化封面全景画廊与正反对比
+![六类内容封面实际输出](assets/showcase/v4-six-covers.jpg)
 
-### 1. 实测直出：v3.1「千面千骨」24 套独立平面构图全景墙（`--render-all-24` 9 秒一次产出）
-> 24 套风格完全独立的 HTML 构图骨架、5 种字体性格（粗黑/人文宋体/毛笔书法/等宽代码/数字）与 16+ 色彩家族——从 IBM 瑞士栅格、包豪斯三原色、国际橙粗野大字报、酸绿 Y2K、克莱因蓝、日系竖排杂志、50/50 双联画，到黑胶封套、实体门票、牛皮纸绝密档案、极客终端 CLI、Apple Bento 魔方与 iOS 备忘录荧光笔，一眼立分高下。
+v4 的六套设计分别服务于科技、商业、教程、人文、认知与对比内容。自带四张原创无字主题图，中文标题由代码排版，文字不交给图像模型绘制。另有瑞士几何和红黑切面两套原创矢量设计。旧版24套仍可调用，作为历史预设保留。
 
-<p align="center">
-  <img src="assets/showcase/grid-24-styles.jpg" alt="汇芯视频封面工坊 v3.0 全部 24 套风格全景对比墙" width="100%" />
-</p>
+| 风格 | 适用内容 | 具体表达 |
+| --- | --- | --- |
+| 科技雕塑 `sculpture` | AI前沿、生命科学 | 金属螺旋、深黑空间、黑体与宋体对照 |
+| 红黑编辑 `editorial` | 商业、公司、品牌 | 红色折纸主体、编辑衬线、暗部留白 |
+| 瑞士构成 `swiss` | 软件教程、工作流 | 米白纸感、结构几何、粗黑字体 |
+| 东方留白 `ink` | 人文、历史、哲学 | 水墨、朱砂日轮、短中文竖排 |
+| 认知印刷 `signal` | 心理、认知、选择偏差 | 眼睛版画拼贴、纸张肌理、字级对比 |
+| 切面对比 `contrast` | 横评、决策、前后对比 | 红黑切面、强弱文字、路径隐喻 |
 
-### 2. 融合外部 AI 3D 视觉底图：3:4 竖版封面 + 16:9 第 0.01s 首帧实测
+同一选题的六种版式用于选方向，不意味着六种主体都适合该内容。请根据主题选主体，使用新主题图时传 `--bg`。
 
-<p align="center">
-  <img src="assets/showcase/demo-3d-3x4.jpg" alt="3:4 竖版 AI 3D 融合封面实测" width="32%" />
-  &nbsp;&nbsp;
-  <img src="assets/showcase/demo-3d-16x9.png" alt="16:9 第 0.01s 居中安全区首帧实测" width="63%" />
-</p>
-
-### 3. 普通 AI 封面做法 vs 汇芯封面工坊 v3.0
-
-| 对比维度 | 普通 AI 生图 / 裸大字报做法 | 汇芯视频封面工坊 `v3.0` |
-| :--- | :--- | :--- |
-| **文字清晰度** | AI 直接画中文字经常缺笔画、乱码、歪斜 | **底层图 + 代码排版分离**：AI 只负责无字视觉大片，HTML/Chrome 负责 100% 锐利零乱码汉字 |
-| **背景视觉密度** | 死黑底或纯色块贴字，像廉价大字报 | **24 套强可视化矩阵**：支持 `--bg` 融合 3D/实拍大片，无外部图也自带 24 套高精程序化视觉引擎 |
-| **多平台画幅兼容** | 抖音 3:4 好看，发 B 站 16:9 居中裁切直接截掉标题 | **居中双安全区**：全部文案水平+垂直居中，自动出 `1080×1440` + `1920×1080` 和谐虚化延展首帧 |
-| **人物出镜风控** | 讲别人案例也误贴博主自己头像，被观众吐槽张冠李戴 | **头像边界守门**：23 套风格默认纯可视化零头像，仅个人 IP 杂志风在显式传入去背人像时渲染 |
-| **选图效率** | 一张张改图反复导出，耗时半小时 | **单浏览器实例批处理**：`--batch 6` / `--render-all-24` 几秒出全套并自动拼高清对比墙 |
-
----
+![相同标题的旧版与新版实际输出](assets/showcase/before-after.jpg)
 
 ## 二、一句话快速开始
 
-| 你对 AI 智能体说的话 | 自动执行的动作 |
-| :--- | :--- |
-| `列出全部 24 套视频封面风格` | 执行 `--list` 展示 4 大视觉军团 × 6 套风格矩阵 |
-| `给我输出 3D 科研分子风的无字底图 Prompt，选题是生命科学` | 执行 `--prompt sci-3d-molecular --topic "..."` 输出专业生图提示词 |
-| `给这期《AI会帮你活到120岁》批量出 6 套不同风格封面对比` | 执行 `--batch 6` 同步渲染 6 套 3:4 + 16:9 双画幅并拼 `grid_6.jpg` |
-| `用这张 3D 背景图合成最终封面和 16:9 首帧` | 执行 `--style sci-3d-molecular --bg ./bg.jpg` 出成品双画幅 |
+对 Agent 说：“用汇芯封面工坊给这条 WorkBuddy 软件教程做封面，标题用『WorkBuddy工作流重构』，保留原文，检查横屏裁切。”
 
 ```bash
-# 安装轻量依赖
-pip3 install pillow playwright
+cd huixin-video-cover
+# 已有成功环境优先复用；首次使用才安装依赖
+python3 -m pip install -r requirements.txt
+# 如本机没有 Chrome，首次安装 Playwright Chromium：
+python3 -m playwright install chromium
 
-# 1. 查看全部 24 套风格矩阵
-python3 scripts/render_cover_v3.py --list
+python3 scripts/render_cover.py --track 软件教程 \
+  --title-top WorkBuddy --title-accent 工作流重构 --out ./covers
 
-# 2. 获取某套风格的电影级 AI 无字底图 Prompt
-python3 scripts/render_cover_v3.py --prompt sci-3d-molecular --topic "AI breakthroughs in life sciences"
-
-# 3. 融合外部 AI 视觉大片底图，渲染单套 3:4 封面 + 16:9 首帧
-python3 scripts/render_cover_v3.py \
-  --style sci-3d-molecular \
-  --bg ./cover_bio_bg.jpg \
-  --title-top "AI会帮你" \
-  --title-accent "活到120岁" \
-  --kicker "1971 — 2026 生命科学核爆" \
-  --subtitle "1年干完生命科学50年1000倍" \
-  --metric "1000×" \
-  --out ./covers_out
-
-# 4. 一键批量生成 6 套跨军团对比图（自动拼 6 宫格）
-python3 scripts/render_cover_v3.py --batch 6 --title-top "AI会帮你" --title-accent "活到120岁" --out ./covers_6
-
-# 5. 一键生成全部 24 套全景画廊墙（约 9 秒）
-python3 scripts/render_cover_v3.py --render-all-24 --show-style-tag --out ./covers_24
+# 六类实际内容样张
+python3 scripts/render_cover_v4.py --demo --out ./examples
+# 同题六种设计
+python3 scripts/render_cover_v4.py --batch 6 \
+  --title-top AI正在 --title-accent 改写生命 --out ./comparison
+# 自定义无字主题素材
+python3 scripts/render_cover_v4.py --style editorial --bg ./subject.png \
+  --title-top 一人公司 --title-accent 如何破局 --out ./custom
 ```
 
----
+`--style auto` 按关键词匹配，显式 `--track` 优先；不属于模型语义理解。`--style` 可指定任一风格。所有标题与可选副标题合计≤15字，超长报错，绝不自动截断。
 
-## 三、流水线架构与自动质检拆解
+历史命令保留：`python3 scripts/render_cover_v3.py --render-all-24 --out ./legacy`。同时修复了v3相对输出路径无法转为本地URL的问题。
 
-<p align="center">
-  <img src="assets/showcase/pipeline-architecture.jpg" alt="汇芯视频封面工坊 v3.0 四步流水线与全局质检护栏架构" width="100%" />
-</p>
+## 三、生成与检查
 
-| 步骤 | 核心模块 | 关键动作与校验规则 | 输出产物 |
-| :--- | :--- | :--- | :--- |
-| **01 · 赛道路由** | `references/presets_v3.json` | 4 大军团（暗黑科技数据 / 调查纪实故事 / 立体微缩版画 / 实战对比转化）共 24 套预设与 AI 底图 Prompt 模板 | 匹配风格与无字底图 Prompt |
-| **02 · 双引擎底图** | `_procedural_svg_stage` / `--bg` | 有外部大片时叠加径向暗角与取景框防抢字；无外部图时启用 24 套程序化高精 SVG 视觉底图 | 强可视化底图层 |
-| **03 · 居中安全排版** | `build_cover_html` | 根据主标题字数自动动态计算防溢字号，严格水平+垂直居中，提醒主文案控制在 ≤15 字 | `1080×1440` 高清竖版封面 |
-| **04 · 双画幅与拼墙** | `make_16x9_opening` / `make_contact_sheet` | 将 3:4 封面嵌入 16:9 正中 `810×1080` 安全区并和谐高斯虚化延展双翼；批量时自动拼接 6/24 宫格对比墙 | `_3x4.jpg` + `_16x9_opening.png` + `grid_*.jpg` |
+![生成与检查流程](assets/showcase/pipeline-architecture.jpg)
 
----
+| 阶段 | 处理 | 检查 / 产物 |
+| --- | --- | --- |
+| 内容与素材 | 明确标题、内容类型、主题主体 | 无头像默认；全部文案≤15字 |
+| 版式 | 使用本地 Noto 字体，按实际字符宽度调字号 | 指定标题不截字、主标题不折行 |
+| 裁切 | 测量每段文字在浏览器中的实际边界 | 中央 `x=135..945,y=432..1008` |
+| 输出 | 一次运行导出竖图、首帧、缩略图、HTML | JPG `1080×1440`、PNG `1920×1080`、缩略图 `180×240` |
+| 选图 | 生成可点击原图画廊与总览 | `index.html`、`contact-sheet.jpg`、`quality-report.json` |
 
-## 四、高频翻车点根治方案
+HTML 旁的 `.assets/` 是字体依赖，交付时一起复制。渲染不请求远程字体。新首帧直接截取同一页面的真实中心区域，使用相同缩放比例，避免横屏中间只放一张窄竖卡。
 
-1. **B 站 16:9 裁切把标题砍掉一半**：传统封面习惯把大字贴顶或贴底，发 B 站横屏流会被拦腰截断。v3.0 强制所有主标题、副标题、眉标收敛在 3:4 画布中央核心区，实测同时完整适配抖音/视频号 3:4 与 B 站 16:9。
-2. **16:9 视频第 0.01 秒左右出现丑陋黑边**：直接把 3:4 图贴在纯黑 16:9 画布上显得廉价。本引擎采用原图高斯模糊 + 压暗延展作为左右两翼并加柔和居中投影，全屏观感统一高级。
-3. **AI 直接生成含字封面导致错别字返工**：把视觉创意和文字排版解耦——用 `--prompt` 让 AI 专注生成 100% 无字的 3D/摄影/版画底图，再由本脚本 0.3 秒套上零误差矢量字体。
-4. **单张启停浏览器导致批量渲染极慢**：v3.0 复用同一个 Playwright Chromium 实例，24 套全高清双画幅 + 24 宫格画廊总耗时压在 10 秒以内。
+## 四、这次具体改了什么
 
----
+| 旧版问题 | v4处理 |
+| --- | --- |
+| 一张模板换色或装饰 | 六种内容设计：字体、字级、阅读方向与材质分别处理 |
+| “3D”名称但默认只有曲线 | 生命科学样张使用原创金属螺旋主题图；其他科技话题可换主体 |
+| 小字和标签过多 | 默认只保留两段主标题，去掉无关页码、假行情与默认效率数字 |
+| 安全区只靠约定 | 实测文字边界，越界即停止 |
+| 字体随操作系统变化 | 分发 Noto Sans SC / Serif SC 与 OFL许可 |
+| 只看大图 | 同步生成手机缩略图；实际打开检查 |
 
-## 五、仓库目录结构与诚实边界
+**裁切的关键计算**：1080×1440竖图按16:9居中裁切，保留的是 `1080×607.5`，即 `y=416.25..1023.75`。810×1080的外层安全框不能代替这个计算。v4文字还留有额外内边距。
+
+设计来源与取舍：[设计研究记录](references/design-research-v4.md)。参考了 [Fantastic Posters](https://github.com/robonuggets/fantastic-posters) 的多风格样例、[Typographic Poster Generator](https://github.com/endritngjelina/Typographic-Poster-Generator) 的字体实验及 [IBM Plex](https://github.com/IBM/plex) 的字级体系。只研究原则，未复制这些项目的代码或图片。
+
+## 五、目录与诚实边界
 
 ```text
 huixin-video-cover/
-├── SKILL.md                                     # 技能主协议（兼容 npx skills add）
-├── skills/huixin-video-cover/SKILL.md           # 标准子目录技能入口
-├── scripts/render_cover_v3.py                   # 24 套双画幅高速渲染引擎
-├── references/presets_v3.json                   # 24 套风格注册表与 AI 无字底图 Prompt 库
-├── assets/showcase/
-│   ├── hero-banner.jpg                          # 1600×700 首屏视觉横幅
-│   ├── pipeline-architecture.jpg                # 1600×680 流水线架构图
-│   ├── grid-24-styles.jpg                       # 24 套全量风格实测对比墙
-│   ├── demo-3d-3x4.jpg                          # AI 3D 底图融合 3:4 实测样本
-│   └── demo-3d-16x9.png                         # 16:9 第 0.01s 安全区首帧实测样本
-├── CHANGELOG.md
-├── LICENSE                                      # MIT License
-└── README.md
+├── SKILL.md / README.md / CHANGELOG.md / LICENSE / NOTICE
+├── requirements.txt
+├── scripts/
+│   ├── render_cover.py          # 新默认入口
+│   ├── render_cover_v4.py       # 六类设计、裁切报告与画廊
+│   ├── render_cover_v3.py       # 历史24套预设
+│   └── test_cover_v4.py         # 匹配、保护规则与实际渲染验证
+├── assets/
+│   ├── art/                    # 四张原创无字概念图
+│   ├── fonts/                  # 两款Noto字体与OFL许可
+│   └── showcase/               # 真实出图与前后对比
+├── references/design-research-v4.md
+└── skills/huixin-video-cover/   # 自包含安装包，含脚本与素材
 ```
 
-- **诚实边界**：本工具自带 24 套程序化可视化 SVG 底图可离线零成本直出；若追求 3D 分子、实拍静物、立体微缩等写实光影大片，建议配合 `--prompt` 先用你常用的生图模型（Gemini / Flux / Midjourney 等）生成无字底图，再通过 `--bg` 传入本引擎完成精准排版与双画幅封装。本开源仓库不包含任何个人肖像资产，需人像出镜时请通过 `--portrait` 传入你自己的透明底去背人像 PNG。
+- 主题插画是AI生成的概念视觉，几何设计是原创矢量；不伪装成实拍、真实软件UI或实际数据图表。
+- 不自称“95分”、不承诺爆款或点击率；裁切通过不等于审美通过，最终看实际成图。
+- 自带底图可复用，但相同素材不是无限多原创主题。题材不匹配时需要新的图片；`--bg` 接本地文件，本脚本不自动调用付费图像API。
+- 默认无人像。新v4不自动加人像；本人教程若需要透明去背人物，应额外做避脸专用构图。
+- 仅在本机macOS与现有Chrome环境完成实测；其他系统需装好依赖后自行验收。
+- 新增代码为MIT，Noto字体按OFL分发，见 [NOTICE](NOTICE)。
+
+验证：`python3 scripts/test_cover_v4.py`。检查包括关键词匹配、显式内容类型优先、文案超长/空标题阻断、实际竖排与长英文渲染、图片尺寸和本地可移植HTML。
 
 ---
 
@@ -172,7 +149,7 @@ huixin-video-cover/
 
 | 开源仓库 | 核心定位 | 协议 |
 | :--- | :--- | :---: |
-| [`sixwei2025/huixin-video-cover`](https://github.com/sixwei2025/huixin-video-cover) | **汇芯视频封面工坊 v3.0（本仓库）**：24 套强可视化双画幅封面矩阵 | MIT |
+| [`sixwei2025/huixin-video-cover`](https://github.com/sixwei2025/huixin-video-cover) | **汇芯视频封面工坊 v4.0（本仓库）**：六类内容设计、主题视觉与双画幅封面 | MIT |
 | [`sixwei2025/hxbaokuan-sync`](https://github.com/sixwei2025/hxbaokuan-sync) | 汇芯爆款桌面端连接器：本地 AI 产出视频/文章零暗号自动归档 | MIT |
 | [`sixwei2025/dark-infographic-video-skill`](https://github.com/sixwei2025/dark-infographic-video-skill) | 暗黑数据可视化科普短视频自动化引擎 | MIT |
 | [`sixwei2025/3d-map-video-skill`](https://github.com/sixwei2025/3d-map-video-skill) | 3D 地形地球俯冲讲史与商业地理短视频产线 | MIT |

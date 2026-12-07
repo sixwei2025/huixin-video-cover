@@ -1,0 +1,372 @@
+{
+  "六类封面": {
+    "version": "4.0.0",
+    "ideal_crop": [
+      0,
+      416.25,
+      1080,
+      1023.75
+    ],
+    "browser_pixel_crop": [
+      0,
+      416,
+      1080,
+      1024
+    ],
+    "covers": [
+      {
+        "style": "sculpture",
+        "name": "科技雕塑",
+        "title": "AI正在改写生命",
+        "vertical": "01_sculpture_3x4.jpg",
+        "opening": "01_sculpture_16x9.png",
+        "copy": [
+          {
+            "text": "AI正在",
+            "x": 328.140625,
+            "y": 521.328125,
+            "width": 423.71875,
+            "height": 215,
+            "fontSize": 148,
+            "safe": true
+          },
+          {
+            "text": "改写生命",
+            "x": 252,
+            "y": 704,
+            "width": 576,
+            "height": 212,
+            "fontSize": 148,
+            "safe": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "style": "editorial",
+        "name": "红黑编辑",
+        "title": "一人公司如何破局",
+        "vertical": "02_editorial_3x4.jpg",
+        "opening": "02_editorial_16x9.png",
+        "copy": [
+          {
+            "text": "一人公司",
+            "x": 252,
+            "y": 543.328125,
+            "width": 576,
+            "height": 212,
+            "fontSize": 148,
+            "safe": true
+          },
+          {
+            "text": "如何破局",
+            "x": 252,
+            "y": 725,
+            "width": 576,
+            "height": 212,
+            "fontSize": 148,
+            "safe": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "style": "swiss",
+        "name": "瑞士构成",
+        "title": "WorkBuddy工作流重构",
+        "vertical": "03_swiss_3x4.jpg",
+        "opening": "03_swiss_16x9.png",
+        "copy": [
+          {
+            "text": "WorkBuddy",
+            "x": 151.765625,
+            "y": 506.390625,
+            "width": 776.453125,
+            "height": 205,
+            "fontSize": 141,
+            "safe": true
+          },
+          {
+            "text": "工作流重构",
+            "x": 180,
+            "y": 678.9375,
+            "width": 720,
+            "height": 215,
+            "fontSize": 148,
+            "safe": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "style": "ink",
+        "name": "东方留白",
+        "title": "慢下来才看得见",
+        "vertical": "04_ink_3x4.jpg",
+        "opening": "04_ink_16x9.png",
+        "copy": [
+          {
+            "text": "慢下来",
+            "x": 554,
+            "y": 573,
+            "width": 130,
+            "height": 294,
+            "fontSize": 90,
+            "safe": true
+          },
+          {
+            "text": "才看得见",
+            "x": 397,
+            "y": 524,
+            "width": 130,
+            "height": 392,
+            "fontSize": 90,
+            "safe": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "style": "signal",
+        "name": "认知印刷",
+        "title": "你看到的只是幸存者",
+        "vertical": "05_signal_3x4.jpg",
+        "opening": "05_signal_16x9.png",
+        "copy": [
+          {
+            "text": "你看到的",
+            "x": 324,
+            "y": 556,
+            "width": 432,
+            "height": 144,
+            "fontSize": 100,
+            "safe": true
+          },
+          {
+            "text": "只是幸存者",
+            "x": 175,
+            "y": 674,
+            "width": 730,
+            "height": 217,
+            "fontSize": 150,
+            "safe": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "style": "contrast",
+        "name": "切面对比",
+        "title": "忙一整天还是零进展",
+        "vertical": "06_contrast_3x4.jpg",
+        "opening": "06_contrast_16x9.png",
+        "copy": [
+          {
+            "text": "忙一整天",
+            "x": 336,
+            "y": 550.84375,
+            "width": 408,
+            "height": 139,
+            "fontSize": 96,
+            "safe": true
+          },
+          {
+            "text": "还是零进展",
+            "x": 160,
+            "y": 663.203125,
+            "width": 760,
+            "height": 226,
+            "fontSize": 156,
+            "safe": true
+          }
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "同题六种设计": {
+    "version": "4.0.0",
+    "ideal_crop": [
+      0,
+      416.25,
+      1080,
+      1023.75
+    ],
+    "browser_pixel_crop": [
+      0,
+      416,
+      1080,
+      1024
+    ],
+    "covers": [
+      {
+        "style": "sculpture",
+        "name": "科技雕塑",
+        "title": "AI正在改写生命",
+        "vertical": "01_sculpture_3x4.jpg",
+        "opening": "01_sculpture_16x9.png",
+        "copy": [
+          {
+            "text": "AI正在",
+            "x": 328.140625,
+            "y": 521.328125,
+            "width": 423.71875,
+            "height": 215,
+            "fontSize": 148,
+            "safe": true
+          },
+          {
+            "text": "改写生命",
+            "x": 252,
+            "y": 704,
+            "width": 576,
+            "height": 212,
+            "fontSize": 148,
+            "safe": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "style": "editorial",
+        "name": "红黑编辑",
+        "title": "AI正在改写生命",
+        "vertical": "02_editorial_3x4.jpg",
+        "opening": "02_editorial_16x9.png",
+        "copy": [
+          {
+            "text": "AI正在",
+            "x": 313.703125,
+            "y": 543.328125,
+            "width": 452.578125,
+            "height": 212,
+            "fontSize": 148,
+            "safe": true
+          },
+          {
+            "text": "改写生命",
+            "x": 252,
+            "y": 725,
+            "width": 576,
+            "height": 212,
+            "fontSize": 148,
+            "safe": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "style": "swiss",
+        "name": "瑞士构成",
+        "title": "AI正在改写生命",
+        "vertical": "03_swiss_3x4.jpg",
+        "opening": "03_swiss_16x9.png",
+        "copy": [
+          {
+            "text": "AI正在",
+            "x": 328.140625,
+            "y": 501.328125,
+            "width": 423.71875,
+            "height": 215,
+            "fontSize": 148,
+            "safe": true
+          },
+          {
+            "text": "改写生命",
+            "x": 252,
+            "y": 683,
+            "width": 576,
+            "height": 215,
+            "fontSize": 148,
+            "safe": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "style": "ink",
+        "name": "东方留白",
+        "title": "AI正在改写生命",
+        "vertical": "04_ink_3x4.jpg",
+        "opening": "04_ink_16x9.png",
+        "copy": [
+          {
+            "text": "AI正在",
+            "x": 289.703125,
+            "y": 480.328125,
+            "width": 500.578125,
+            "height": 212,
+            "fontSize": 148,
+            "safe": true
+          },
+          {
+            "text": "改写生命",
+            "x": 228,
+            "y": 662,
+            "width": 624,
+            "height": 212,
+            "fontSize": 148,
+            "safe": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "style": "signal",
+        "name": "认知印刷",
+        "title": "AI正在改写生命",
+        "vertical": "05_signal_3x4.jpg",
+        "opening": "05_signal_16x9.png",
+        "copy": [
+          {
+            "text": "AI正在",
+            "x": 365.6875,
+            "y": 556,
+            "width": 348.609375,
+            "height": 144,
+            "fontSize": 100,
+            "safe": true
+          },
+          {
+            "text": "改写生命",
+            "x": 248,
+            "y": 674,
+            "width": 584,
+            "height": 217,
+            "fontSize": 150,
+            "safe": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "style": "contrast",
+        "name": "切面对比",
+        "title": "AI正在改写生命",
+        "vertical": "06_contrast_3x4.jpg",
+        "opening": "06_contrast_16x9.png",
+        "copy": [
+          {
+            "text": "AI正在",
+            "x": 385.390625,
+            "y": 550.84375,
+            "width": 309.21875,
+            "height": 139,
+            "fontSize": 96,
+            "safe": true
+          },
+          {
+            "text": "改写生命",
+            "x": 236,
+            "y": 663.203125,
+            "width": 608,
+            "height": 226,
+            "fontSize": 156,
+            "safe": true
+          }
+        ],
+        "passed": true
+      }
+    ]
+  }
+}
