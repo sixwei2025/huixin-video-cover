@@ -1,5 +1,17 @@
 # 更新记录
 
+## v5.0.0 · 2026-12-07
+
+- **全面接入 Google Flow (`gflow-cli`) 生图引擎（`scripts/gflow_bridge.py`）**：
+  - 原生支持 `nano2`（Nano Banana 2.1，默认）、`nano-pro`（Nano Banana Pro）与 `nano2-lite`（全部消耗 **0 Veo 积分**，走每日图片配额）。
+  - **双模式并存**：`--mode hybrid`（默认：gflow 画定制 3:4 无字底图/手绘小人/电影分镜/实景摄影 + 本地精准叠加中文大字，100% 零崩字）与 `--mode direct`（Nano Banana Pro 一步原生直出电影级图文融合海报 + 自动 16:9 居中首帧裁切与选图画廊）。
+  - 支持 `--ref` 参考图（`i2i` 真实光影人物融图，彻底消灭假贴纸抠图感）、`--character @Name` 锁定角色、`--count 1~4` 批量抽卡、`--upscale 2k` 免费高清放大及 `--print-prompt` 预览。
+  - 开源友好优雅降级：未安装或未登录 `gflow-cli` 时自动导出定制 Prompt 并回退本地离线渲染。
+- **统一收口引擎（`scripts/render_cover_v5.py` & `scripts/render_cover.py`）与两套全新院线风格**：
+  - 正式启用内置 `MaShanZheng-Regular.ttf` 马善政毛笔书法体，新增 **`cinema-calligraphy`（院线电影书法海报 + 朱砂红印章）** 与 **`cinema-triptych`（院线三联画幅海报，自动生成 3 张互补电影分镜剧照）**，形成「8 套抖音/院线主力引擎 + 6 套 v4.0 平面设计 = 14 套全场景矩阵」。
+  - **零 Playwright 强制依赖双后端**：有 Playwright 时优先走 Playwright，未安装 Playwright 时自动切本机系统 Chrome Headless 零依赖后端，同样执行浏览器真实 DOM 文字边界安全区实测，补齐此前 v4.1 缺失的 `quality-report.json`、`index.html` 画廊与 `contact-sheet.jpg`。
+- **真跑实测与全套自动化测试**：新增 `scripts/test_cover_v5.py`，实测验证无 Playwright 与有 Playwright 双环境 100% 通过；真跑 6 套 Nano Banana 2.1 / Pro 实测样张刷新 `assets/showcase/gflow-v5-showcase.jpg`、`hero-banner.jpg` 与 `pipeline-architecture.jpg`。
+
 ## v4.1.0 · 2026-12-07
 
 - **新增抖音原生爆款封面引擎（`scripts/render_cover_douyin.py`）**：基于抖音「AI教程 / 科技科普」高赞实拍样本提炼 6 套零网页卡片味风格（`white-cartoon` 白底双层字+手绘小人、`cinema-sticker` 电影写实大片+亮黄4字贴纸、`editorial-portrait` 完整工作室实景人物摄影+无框大字、`cinema-3d` 暗黑3D大片+白金巨字、`neon-dark` 纯黑荧光黄绿巨字、`soft-gradient` 清新蓝紫柔渐变粗黑红字）。

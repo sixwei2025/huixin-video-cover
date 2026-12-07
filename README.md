@@ -1,34 +1,34 @@
 <div align="center">
 
-<img src="assets/showcase/hero-banner.jpg" alt="汇芯视频封面工坊 · 六类内容设计" width="100%" />
+<img src="assets/showcase/hero-banner.jpg" alt="汇芯视频封面工坊 v5.0 · Google Flow Nano Banana 双模式引擎" width="100%" />
 
 # 汇芯视频封面工坊
-### `huixin-video-cover` · 让内容决定设计
+### `huixin-video-cover` · Google Flow (`gflow` / Nano Banana) 免费生图 × 14 套爆款封面双模式引擎
 
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Specification-C8102E?style=flat-square)](https://agentskills.io)
-[![Runtime](https://img.shields.io/badge/Runtime-Python%20%2B%20Chrome-18181B?style=flat-square)](#二一句话快速开始)
-[![Checks](https://img.shields.io/badge/Core%20Rule-Crop%20Safety-B45309?style=flat-square)](#三生成与检查)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-v5.0.0-C8102E?style=flat-square)](https://agentskills.io)
+[![Image Engine](https://img.shields.io/badge/Google%20Flow-Nano%20Banana%202.1%20%2F%20Pro-0F766E?style=flat-square)](#二一键启用-gflow-生图与双模式速查)
+[![Runtime](https://img.shields.io/badge/Runtime-Python%20%2B%20Chrome-18181B?style=flat-square)](#三快速开始与离线降级)
 [![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](LICENSE)
 
-> 🔴 **作者：袁六伟 · 台州汇芯**｜一人 AI 公司创业者，学员 7000+，客户 100+，得到 / 华为分享老师
+> 🔴 **作者：袁六伟 · 台州汇芯**｜一人 AI 公司创业者，学员 7000+，客户 100+，得到 / 华为分享老师  
 > 📮 更多 AI 工具实测与自动化实战，关注 **公众号 / 视频号：袁六伟**
 
-**当前版本 `v4.1.0` · 2026-12-07** · [CHANGELOG](CHANGELOG.md)
+**当前版本 `v5.0.0` · 2026-12-07** · [CHANGELOG](CHANGELOG.md) · [gflow 生图指南](references/gflow-guide-v5.md)
 
-[实际成图](#一先看实际成图) · [快速开始](#二一句话快速开始) · [生成与检查](#三生成与检查) · [设计改进](#四这次具体改了什么) · [目录与边界](#五目录与诚实边界)
+[实测成图](#一先看-gflow-nano-banana-真跑实测成图) · [双模式架构](#二一键启用-gflow-生图与双模式速查) · [快速开始](#三快速开始与离线降级) · [14 套风格矩阵](#四14-套全场景风格与安全区校验) · [目录与边界](#五目录结构与诚实边界)
 
 </div>
 
 ## 新手安装：把链接发给 AI
 
-打开 Codex、WorkBuddy 或其他支持本地技能安装的 AI，把下面这段话发给它：
+打开 Antigravity、WorkBuddy、Codex 或其他支持 Agent Skills 的 AI 工具，直接把下面这段话发给它：
 
 ```text
 帮我安装这个仓库里的技能：
 https://github.com/sixwei2025/huixin-video-cover
 ```
 
-安装的是 Skill，运行环境另需 Python、Playwright、Pillow 与 Chrome / Chromium。
+本仓库是开源 **Agent Skill**，本地仅需 Python 3 + Pillow + 本机 Chrome（不再强制依赖 Playwright）；接入 `gflow-cli` 后可解锁 Google Flow **Nano Banana 2.1 / Pro 免费生图（0 Veo 积分）**。
 
 ```bash
 npx skills add sixwei2025/huixin-video-cover
@@ -36,135 +36,146 @@ npx skills add sixwei2025/huixin-video-cover
 git clone https://github.com/sixwei2025/huixin-video-cover.git
 ```
 
-## 一、先看实际成图
+---
 
-### 🆕 v4.1 抖音原生爆款引擎（零网页卡片 · 实拍对标 3万~30.7万赞）
+## 一、先看 `gflow` (Nano Banana) 真跑实测成图
 
-![抖音原生爆款引擎实测6图](assets/showcase/douyin-v4.1-showcase.jpg)
+### 🆕 v5.0 Google Flow 双模式实测 6 宫格（0 Veo 积分直出）
 
-v4.1 基于抖音「AI教程 / 科技科普」高赞实拍墙提炼，**彻底砍掉方框卡片与僵硬贴纸抠图**，新增 `scripts/render_cover_douyin.py` 6 套抖音原生爆款引擎与 `references/douyin-prompts-v4.1.md` AI 无字原画/实景摄影 Prompt 配方：
+![汇芯视频封面工坊 v5.0 gflow Nano Banana 真跑实测 6 宫格](assets/showcase/gflow-v5-showcase.jpg)
 
-| 抖音风格 ID | 对标真实高赞范式 | 适用内容 |
-| --- | --- | --- |
-| `white-cartoon` | 抖音 30.7万赞白底实心/空心双层粗字 + 底部手绘小人 | AI 教程、软件保姆级实操、干货合集 |
-| `cinema-sticker` | 抖音 10万+ 电影写实/3D 大片 + 亮黄 4 字斜贴纸 + 无框白字 | 科技科普、生命科学、热点深扒 |
-| `editorial-portrait` | 完整工作室实景人物摄影（自然光影绝不贴纸）+ 胸前无框大字 | 博主本人实操教程、个人 IP 口播 |
-| `cinema-3d` | 满画幅暗黑 3D 视觉奇观 + 居中白金巨字 | 硬核科技、商业前沿、数据科普 |
-| `neon-dark` | 抖音 4.3万赞纯黑暗夜微光 + 荧光黄绿发光巨字 | 重磅教程、深度复盘、极简干货 |
-| `soft-gradient` | 抖音 4.9万赞清新天蓝紫柔渐变 + 极粗黑/汇芯红字 | 零素材极速出图、系列教程 |
+> 以上 6 张均由本仓库 `scripts/render_cover.py --gflow` 真实调用 Google Flow **Nano Banana 2.1（`nano2`）** 与 **Nano Banana Pro（`nano-pro`）** 一键生成，全部通过真实 16:9 居中裁切安全区校验，**耗时 0 Veo 积分**（走 Google Flow 每日图片配额）。
 
-```bash
-# 抖音爆款引擎一键实测（使用系统 Chrome 无头渲染，零远程字体依赖）
-python3 scripts/render_cover_douyin.py --list
-python3 scripts/render_cover_douyin.py --style cinema-sticker --bg ./cinema.jpg \
-  --sticker 科学实锤 --title-top AI会帮你 --title-accent 活到120岁 --out ./covers
-python3 scripts/render_cover_douyin.py --batch \
-  --title-top WorkBuddy --title-accent 最全实战教程 --sub "（保姆级 存下吧）" --out ./covers
-```
+### v5.0 相比 v4.x 彻底解决了什么？
 
-### v4.0 六类内容平面设计矩阵（完整保留）
+| 旧版痛点（v4.1 及以前） | v5.0 改造方案 |
+| :--- | :--- |
+| 生图与排版完全断裂，得去外面画完图再传 `--bg` | **内置 `gflow_bridge.py`**：一句话自动编译定制 Prompt 并调用 `gflow`（Nano Banana 2.1 / Pro）出图 |
+| 要么只能纯代码叠字，要么只能纯 AI 出图容易崩字 | **双模式并存**：`--mode hybrid`（默认零崩字混合引擎）+ `--mode direct`（Nano Banana Pro 电影级原生海报直出） |
+| 仓库自带毛笔书法字体却一直闲置，缺院线电影高级感 | **新增 2 套院线大片引擎**：`cinema-calligraphy`（35mm 光影 + 马善政书法 + 朱砂印章）与 `cinema-triptych`（自动生 3 张互补分镜三联画幅） |
+| 博主本人封面容易出现“假抠图贴纸感” | **支持 `--ref` i2i 实景人物融图**：自然融合工作室物理光影，胸前留净区绝不压脸 |
+| `render_cover_v4` 强依赖 Playwright，无环境就报错 | **双渲染后端**：Playwright 优先，未装时自动切系统 Chrome Headless 零依赖后端，同样执行真实浏览器 DOM 安全区实测 |
 
-![六类内容封面实际输出](assets/showcase/v4-six-covers.jpg)
+---
 
-v4 的六套设计分别服务于科技、商业、教程、人文、认知与对比内容。自带四张原创无字主题图，中文标题由代码排版，文字不交给图像模型绘制。另有瑞士几何和红黑切面两套原创矢量设计。旧版24套仍可调用，作为历史预设保留。
+## 二、一键启用 `gflow` 生图与双模式速查
 
-| 风格 | 适用内容 | 具体表达 |
-| --- | --- | --- |
-| 科技雕塑 `sculpture` | AI前沿、生命科学 | 金属螺旋、深黑空间、黑体与宋体对照 |
-| 红黑编辑 `editorial` | 商业、公司、品牌 | 红色折纸主体、编辑衬线、暗部留白 |
-| 瑞士构成 `swiss` | 软件教程、工作流 | 米白纸感、结构几何、粗黑字体 |
-| 东方留白 `ink` | 人文、历史、哲学 | 水墨、朱砂日轮、短中文竖排 |
-| 认知印刷 `signal` | 心理、认知、选择偏差 | 眼睛版画拼贴、纸张肌理、字级对比 |
-| 切面对比 `contrast` | 横评、决策、前后对比 | 红黑切面、强弱文字、路径隐喻 |
+![v5.0 Google Flow 双模式与安全区校验流程图](assets/showcase/pipeline-architecture.jpg)
 
-同一选题的六种版式用于选方向，不意味着六种主体都适合该内容。请根据主题选主体，使用新主题图时传 `--bg`。
+### 两种生图模式对比
 
-![相同标题的旧版与新版实际输出](assets/showcase/before-after.jpg)
+| 模式 | 默认模型 | 核心特点 | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| **`--mode hybrid`（默认）** | `nano2`（Nano Banana 2.1） | `gflow` 专职画无字 3:4 定制底图 / 手绘小人 / 三联分镜 / 实景摄影，代码精准叠居中大字并实测 16:9 边界 | **90% 日常主力**：100% 零错字、严格保指定标题原文、自带可编辑 HTML |
+| **`--mode direct`** | `nano-pro`（Nano Banana Pro） | Google Flow 图像模型一步生成光影与字体原生融合的电影海报，再自动做 16:9 居中首帧与选图画廊 | 电影级视觉海报、创意手写/立体字融光影（交付前人工核验中文字形） |
 
-## 二、一句话快速开始
+> Google Flow 全部图像模型（`nano2` / `nano-pro` / `nano2-lite`）与 `--upscale 2k` 高清放大均走每日免费图片配额，**消耗 0 Veo 积分**。详见 [references/gflow-guide-v5.md](references/gflow-guide-v5.md)。
 
-对 Agent 说：“用汇芯封面工坊给这条 WorkBuddy 软件教程做封面，标题用『WorkBuddy工作流重构』，保留原文，检查横屏裁切。”
+---
+
+## 三、快速开始与离线降级
 
 ```bash
 cd huixin-video-cover
-# 已有成功环境优先复用；首次使用才安装依赖
-python3 -m pip install -r requirements.txt
-# 如本机没有 Chrome，首次安装 Playwright Chromium：
-python3 -m playwright install chromium
 
-python3 scripts/render_cover.py --track 软件教程 \
-  --title-top WorkBuddy --title-accent 工作流重构 --out ./covers
+# 0. 查看全部 14 套风格与可用 gflow 模型 / 检测本机 gflow 登录态
+python3 scripts/render_cover.py --list
+python3 scripts/render_cover.py --check-gflow
 
-# 六类实际内容样张
-python3 scripts/render_cover_v4.py --demo --out ./examples
-# 同题六种设计
-python3 scripts/render_cover_v4.py --batch 6 \
-  --title-top AI正在 --title-accent 改写生命 --out ./comparison
-# 自定义无字主题素材
-python3 scripts/render_cover_v4.py --style editorial --bg ./subject.png \
-  --title-top 一人公司 --title-accent 如何破局 --out ./custom
+# 1. 院线电影书法海报（hybrid 混合模式 + Nano Banana 2.1，默认 0 Veo 积分）
+python3 scripts/render_cover.py --gflow --style cinema-calligraphy \
+  --title-top 中国2026 --title-accent 手温与星火 --seal 年度 --out ./covers
+
+# 2. 院线三联画幅（自动生成 3 张互补电影分镜剧照拼三联）
+python3 scripts/render_cover.py --gflow --style cinema-triptych \
+  --title-top 时代影像 --title-accent 凡人微光 --seal 纪录 --out ./covers
+
+# 3. 抖音 30.7万赞同款：白底双层粗字 + 62% 留白手绘小人
+python3 scripts/render_cover.py --gflow --style white-cartoon \
+  --title-top 一周学会 --title-accent WorkBuddy --out ./covers
+
+# 4. 抖音 10万+科普同款：电影大片 + 亮黄 4 字贴纸
+python3 scripts/render_cover.py --gflow --style cinema-sticker \
+  --sticker 科学实锤 --title-top AI会帮你 --title-accent 活到120岁 --out ./covers
+
+# 5. 本人工作室实景摄影融图（i2i 彻底消灭抠图贴纸感）
+python3 scripts/render_cover.py --gflow --style editorial-portrait \
+  --ref ./portrait.jpg --title-top WorkBuddy --title-accent 保姆级实战 --out ./covers
+
+# 6. Nano Banana Pro 原生海报直出（一次抽 2 张进画廊对比挑图）
+python3 scripts/render_cover.py --gflow --mode direct --model nano-pro --count 2 \
+  --style cinema-calligraphy --title-top 中国2026 --title-accent 山河灯火 --seal 影像 --out ./covers_direct
+
+# 7. 未安装 gflow 时：零素材离线出图 / 同题批量对比 6 套
+python3 scripts/render_cover.py --batch douyin \
+  --title-top WorkBuddy --title-accent 实战教程 --out ./compare
 ```
 
-`--style auto` 按关键词匹配，显式 `--track` 优先；不属于模型语义理解。`--style` 可指定任一风格。所有标题与可选副标题合计≤15字，超长报错，绝不自动截断。
+**开源无痛降级**：即使你的电脑尚未安装 `gflow-cli`，脚本仍可正常离线渲染（`neon-dark` / `soft-gradient` / `v4` 矢量与原创底图 / 本地 `--bg`），传 `--gflow` 时会自动把本次精准编译好的英文 Prompt 写入 `gflow_prompt.txt` 并优雅回退。
 
-历史命令保留：`python3 scripts/render_cover_v3.py --render-all-24 --out ./legacy`。同时修复了v3相对输出路径无法转为本地URL的问题。
+---
 
-## 三、生成与检查
+## 四、14 套全场景风格与安全区校验
 
-![生成与检查流程](assets/showcase/pipeline-architecture.jpg)
+### A. 抖音原生 & 院线大片主力引擎（8 套 · 零网页卡片味）
 
-| 阶段 | 处理 | 检查 / 产物 |
-| --- | --- | --- |
-| 内容与素材 | 明确标题、内容类型、主题主体 | 无头像默认；全部文案≤15字 |
-| 版式 | 使用本地 Noto 字体，按实际字符宽度调字号 | 指定标题不截字、主标题不折行 |
-| 裁切 | 测量每段文字在浏览器中的实际边界 | 中央 `x=135..945,y=432..1008` |
-| 输出 | 一次运行导出竖图、首帧、缩略图、HTML | JPG `1080×1440`、PNG `1920×1080`、缩略图 `180×240` |
-| 选图 | 生成可点击原图画廊与总览 | `index.html`、`contact-sheet.jpg`、`quality-report.json` |
+| 风格 ID | 中文名 | 适用内容 | 视觉特征 |
+| :--- | :--- | :--- | :--- |
+| `cinema-calligraphy` | 院线书法海报 | 年度纪录、人文历史、品牌大片 | 35mm 电影光影底图 + 马善政毛笔书法 + 朱砂红印章 |
+| `cinema-triptych` | 院线三联画幅 | 年度复盘、宏大叙事、商业专题 | 3 张电影分镜纵向三拼 + 中央书法与印章 |
+| `cinema-sticker` | 大片亮黄贴纸 | 科技科普、生命科学、热点深扒 | 电影写实大片 + 4 字亮黄斜贴纸 + 无框居中白字 |
+| `white-cartoon` | 白底双层手绘 | AI 教程、WorkBuddy 实操、干货合集 | 纯白底 62% 留白 + 实心/空心双层粗字 + 底部手绘小人 |
+| `cinema-3d` | 暗黑3D白金字 | 硬核科技、商业破局、未来趋势 | 满画幅暗黑 3D 视觉奇观 + 居中白金巨字 |
+| `editorial-portrait` | 实景人物摄影 | 博主本人教程、个人 IP 口播 | `--ref` i2i 工作室自然光影融图 + 胸前无框大字（不压脸） |
+| `neon-dark` | 暗夜荧光巨字 | 重磅干货、工具清单、极速出图 | 纯黑暗夜微光 + 荧光黄绿发光巨字 |
+| `soft-gradient` | 清新柔渐变 | 系列教程、零素材极速出图 | 天蓝雾紫柔渐变 + 粗黑体与汇芯红强调 |
 
-HTML 旁的 `.assets/` 是字体依赖，交付时一起复制。渲染不请求远程字体。新首帧直接截取同一页面的真实中心区域，使用相同缩放比例，避免横屏中间只放一张窄竖卡。
+### B. v4.0 六类内容平面设计矩阵（6 套完整保留）
 
-## 四、这次具体改了什么
+![六类内容封面实际输出](assets/showcase/v4-six-covers.jpg)
 
-| 旧版问题 | v4处理 |
-| --- | --- |
-| 一张模板换色或装饰 | 六种内容设计：字体、字级、阅读方向与材质分别处理 |
-| “3D”名称但默认只有曲线 | 生命科学样张使用原创金属螺旋主题图；其他科技话题可换主体 |
-| 小字和标签过多 | 默认只保留两段主标题，去掉无关页码、假行情与默认效率数字 |
-| 安全区只靠约定 | 实测文字边界，越界即停止 |
-| 字体随操作系统变化 | 分发 Noto Sans SC / Serif SC 与 OFL许可 |
-| 只看大图 | 同步生成手机缩略图；实际打开检查 |
+`sculpture`（科技雕塑）｜`editorial`（红黑编辑）｜`swiss`（瑞士构成）｜`ink`（东方留白）｜`signal`（认知印刷）｜`contrast`（切面对比），可直接在 `render_cover.py --style <id>` 或 `render_cover_v4.py` 中调用；`render_cover_v3.py` 24 套历史预设同步保留零破坏。
 
-**裁切的关键计算**：1080×1440竖图按16:9居中裁切，保留的是 `1080×607.5`，即 `y=416.25..1023.75`。810×1080的外层安全框不能代替这个计算。v4文字还留有额外内边距。
+### 严格交付与安全区实测标准
 
-设计来源与取舍：[设计研究记录](references/design-research-v4.md)。参考了 [Fantastic Posters](https://github.com/robonuggets/fantastic-posters) 的多风格样例、[Typographic Poster Generator](https://github.com/endritngjelina/Typographic-Poster-Generator) 的字体实验及 [IBM Plex](https://github.com/IBM/plex) 的字级体系。只研究原则，未复制这些项目的代码或图片。
+- **总字数上限**：主标题 + 副标题合计严格 **≤15 字**，超长直接报错绝不自动截断。
+- **真实 16:9 居中裁切计算**：`1080×1440` 竖图居中裁出 `16:9` 对应 `y=416.25..1023.75`。引擎在真实浏览器内测量每段文字的 `BoundingBox`，强制收敛在 `x=100..980, y=422..1018` 安全区内，确保抖音/视频号竖屏与 B 站横屏双端完整展示。
+- **标准交付包**：每次运行同步生成 `*_3x4.jpg`（1080×1440）、`*_16x9.png`（1920×1080 真实居中裁切首帧）、`*_thumb.jpg`（180×240 手机缩略图）、可移植 `*.html`（零绝对路径、零外网字体）、`index.html` 交互选图画廊、`contact-sheet.jpg` 总览拼图与 `quality-report.json`。
 
-## 五、目录与诚实边界
+---
+
+## 五、目录结构与诚实边界
 
 ```text
 huixin-video-cover/
 ├── SKILL.md / README.md / CHANGELOG.md / LICENSE / NOTICE
 ├── requirements.txt
 ├── scripts/
-│   ├── render_cover.py          # 新默认入口
-│   ├── render_cover_v4.py       # 六类设计、裁切报告与画廊
-│   ├── render_cover_v3.py       # 历史24套预设
-│   └── test_cover_v4.py         # 匹配、保护规则与实际渲染验证
+│   ├── render_cover.py          # v5.0 统一默认入口（兼容 v4 --demo）
+│   ├── render_cover_v5.py       # v5.0 双模式总控渲染引擎（Playwright + Chrome 零依赖双后端）
+│   ├── gflow_bridge.py          # Google Flow (gflow-cli) Nano Banana 生图桥接与 Prompt 编译器
+│   ├── render_cover_douyin.py   # v4.1/v5.0 抖音原生兼容入口
+│   ├── render_cover_v4.py       # v4.0 六类平面设计引擎
+│   ├── render_cover_v3.py       # v3.x 历史 24 套预设
+│   ├── test_cover_v5.py         # v5.0 双模式/安全区/离线降级自动化测试
+│   └── test_cover_v4.py         # v4.0 回归测试
 ├── assets/
-│   ├── art/                    # 四张原创无字概念图
-│   ├── fonts/                  # 两款Noto字体与OFL许可
-│   └── showcase/               # 真实出图与前后对比
-├── references/design-research-v4.md
-└── skills/huixin-video-cover/   # 自包含安装包，含脚本与素材
+│   ├── art/                     # 原创无字概念底图
+│   ├── fonts/                   # NotoSansSC / NotoSerifSC / MaShanZheng（均附 OFL 许可）
+│   └── showcase/                # v5.0 gflow 真跑 6 宫格、头图、架构图与历史样张
+├── references/
+│   ├── gflow-guide-v5.md        # gflow Nano Banana 生图模型与双模式指南
+│   ├── douyin-prompts-v4.1.md   # 抖音原画 Prompt 配方
+│   ├── design-research-v4.md    # 设计研究来源
+│   └── presets_v3.json          # v3 24 套预设注册表
+└── skills/huixin-video-cover/   # 自包含 Skill 包（支持 npx skills add）
 ```
 
-- 主题插画是AI生成的概念视觉，几何设计是原创矢量；不伪装成实拍、真实软件UI或实际数据图表。
-- 不自称“95分”、不承诺爆款或点击率；裁切通过不等于审美通过，最终看实际成图。
-- 自带底图可复用，但相同素材不是无限多原创主题。题材不匹配时需要新的图片；`--bg` 接本地文件，本脚本不自动调用付费图像API。
-- 默认无人像。新v4不自动加人像；本人教程若需要透明去背人物，应额外做避脸专用构图。
-- 仅在本机macOS与现有Chrome环境完成实测；其他系统需装好依赖后自行验收。
-- 新增代码为MIT，Noto字体按OFL分发，见 [NOTICE](NOTICE)。
-
-验证：`python3 scripts/test_cover_v4.py`。检查包括关键词匹配、显式内容类型优先、文案超长/空标题阻断、实际竖排与长英文渲染、图片尺寸和本地可移植HTML。
+**诚实边界**：
+- AI 生图依赖 `gflow-cli` 与 Google Flow 账号每日图片配额；未安装 `gflow` 时自动走离线渲染。
+- `direct` 原生海报直出模式虽然视觉光影融合极强，但图像模型偶发个别中文笔画瑕疵，交付前请务必肉眼复核或切回默认的 `hybrid` 零崩字模式。
+- 默认严禁贴本人头像；使用 `editorial-portrait` 时必须显式传入本人授权参考照 `--ref`。
+- 自动化验证：`python3 scripts/test_cover_v5.py`（无 Playwright 与有 Playwright 双环境均已实测通过）与 `python3 scripts/test_cover_v4.py`。
 
 ---
 
@@ -175,7 +186,7 @@ huixin-video-cover/
 
 | 开源仓库 | 核心定位 | 协议 |
 | :--- | :--- | :---: |
-| [`sixwei2025/huixin-video-cover`](https://github.com/sixwei2025/huixin-video-cover) | **汇芯视频封面工坊 v4.0（本仓库）**：六类内容设计、主题视觉与双画幅封面 | MIT |
+| [`sixwei2025/huixin-video-cover`](https://github.com/sixwei2025/huixin-video-cover) | **汇芯视频封面工坊 v5.0（本仓库）**：gflow Nano Banana 双模式生图 × 14 套爆款封面引擎 | MIT |
 | [`sixwei2025/hxbaokuan-sync`](https://github.com/sixwei2025/hxbaokuan-sync) | 汇芯爆款桌面端连接器：本地 AI 产出视频/文章零暗号自动归档 | MIT |
 | [`sixwei2025/dark-infographic-video-skill`](https://github.com/sixwei2025/dark-infographic-video-skill) | 暗黑数据可视化科普短视频自动化引擎 | MIT |
 | [`sixwei2025/3d-map-video-skill`](https://github.com/sixwei2025/3d-map-video-skill) | 3D 地形地球俯冲讲史与商业地理短视频产线 | MIT |

@@ -11,7 +11,6 @@ import shutil
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
-from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLES = {
@@ -216,6 +215,7 @@ def render(jobs, out):
     for fn in ['OFL-NotoSansSC.txt','OFL-NotoSerifSC.txt']:
         if (ROOT/'assets/fonts'/fn).exists():shutil.copy2(ROOT/'assets/fonts'/fn,out/'.assets'/fn)
     reports=[]
+    from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         exe=browser_executable()
         browser=pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()

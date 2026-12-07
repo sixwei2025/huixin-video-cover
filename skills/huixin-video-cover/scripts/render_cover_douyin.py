@@ -462,7 +462,17 @@ def render_one(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="汇芯视频封面工坊 v4.1 · 抖音原生爆款渲染引擎")
+    # 若启用 v5.0 新增的 --gflow / --mode / --seal / 院线书法风格，直接交由统一 v5.0 引擎处理
+    v5_triggers = {"--gflow", "--mode", "--model", "--scene", "--seal", "--ref", "--upscale", "cinema-calligraphy", "cinema-triptych"}
+    if any(arg in v5_triggers for arg in sys.argv[1:]):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import render_cover_v5
+        forwarded = ["--batch", "douyin"] if "--batch" in sys.argv[1:] else []
+        rest = [a for a in sys.argv[1:] if a != "--batch"]
+        render_cover_v5.main(forwarded + rest)
+        return
+
+    parser = argparse.ArgumentParser(description="汇芯视频封面工坊 v4.1/v5.0 · 抖音原生爆款渲染引擎（传 --gflow 启用 Nano Banana 自动生图）")
     parser.add_argument("--list", action="store_true", help="列出全部 6 套抖音原生风格")
     parser.add_argument("--style", default="neon-dark", choices=list(STYLES.keys()), help="选择抖音风格")
     parser.add_argument("--batch", action="store_true", help="同题一键渲染全部 6 套抖音风格")

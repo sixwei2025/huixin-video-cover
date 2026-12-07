@@ -713,31 +713,104 @@ def build_cover_html(
         </div>"""
 
     # =========================================================================
-    # SQUAD D: DATA TERMINALS & HIGH-CONVERSION TOOL CARRIERS (#19 - #24)
+    # SQUAD D: TUTORIAL INTERACTION, DATA TERMINALS & HIGH-CTR CARRIERS (#19 - #24)
     # =========================================================================
-    elif sid == "data-shatter-axis":
-        # Left-aligned bold data editorial + Massive Right-side Red Laser Breaking Top Edge!
+    elif sid == "gbro-giant-desk":
+        # Absorbs gbro-cover-design: Giant creator / miniature 6-monitor workstation + Top-half bold white/yellow headline + Depth overlap!
+        p_img = (
+            f'<img src="{portrait_uri}" style="position:absolute;left:50%;transform:translateX(-50%);top:390px;height:620px;object-fit:contain;z-index:3;filter:drop-shadow(0 18px 40px rgba(0,0,0,0.8));"/>'
+            if portrait_uri
+            else ""
+        )
         css = f"""
-        .c {{ background:#07080C; color:#FFFFFF; padding:84px 72px; display:flex; flex-direction:column; justify-content:space-between; }}
-        .top {{ position:relative; z-index:4; display:flex; justify-content:space-between; align-items:center; }}
-        .top .m {{ font-size:74px; font-weight:900; color:#FF2A4B; font-family:"SF Pro Display","Helvetica Neue",sans-serif; }}
-        .mid {{ position:relative; z-index:4; max-width:760px; }}
-        .k {{ font-size:26px; font-weight:800; color:#F3C669; letter-spacing:3px; margin-bottom:18px; }}
-        .h1 {{ font-size:{int(s1*1.06)}px; font-weight:900; color:#FFFFFF; line-height:1.05; }}
-        .h2 {{ font-size:{int(s2*1.08)}px; font-weight:900; color:#FF2A4B; line-height:1.04; margin-top:8px; text-shadow:0 0 38px rgba(255,42,75,0.68); }}
-        .sb {{ margin-top:26px; font-size:36px; font-weight:800; color:#E2E8F0; border-left:8px solid #FF2A4B; padding-left:20px; }}
-        .ft {{ position:relative; z-index:4; display:flex; justify-content:space-between; font-size:24px; font-weight:800; color:#94A3B8; }}
+        .c {{ background:#0B0E14; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; }}
+        .top-txt {{ position:relative; z-index:2; padding:68px 46px 0; text-align:center; }}
+        .h1 {{ font-size:{int(s1*1.12)}px; font-weight:900; color:#FFFFFF; line-height:1.02; text-shadow:0 10px 30px rgba(0,0,0,0.95); letter-spacing:1px; }}
+        .h2 {{ display:inline-block; margin-top:12px; background:#FACC15; color:#09090B; padding:6px 30px 12px; border-radius:14px; font-size:{int(s2*1.06)}px; font-weight:900; line-height:1.04; box-shadow:0 12px 32px rgba(250,204,21,0.35); transform:rotate(-1.2deg); }}
+        .desk-stage {{ position:relative; z-index:4; height:510px; margin:0 40px 36px; display:flex; flex-direction:column; justify-content:flex-end; }}
+        .desk-grid {{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; background:rgba(241,245,249,0.96); padding:22px; border-radius:24px; border:4px solid #334155; box-shadow:0 24px 60px rgba(0,0,0,0.85); }}
+        .mon {{ background:#0F172A; border-radius:12px; padding:14px; border:2px solid #38BDF8; color:#E2E8F0; }}
+        .mon b {{ display:block; font-size:20px; color:#FACC15; margin-bottom:6px; }}
+        .mon span {{ font-size:16px; color:#94A3B8; }}
+        .ft-bar {{ display:flex; justify-content:space-between; margin-top:16px; padding:0 12px; font-size:22px; font-weight:800; color:#CBD5E1; }}
+        """
+        body = f"""<div class="c">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(56,189,248,0.18),transparent 65%);"></div>
+          <div class="top-txt"><div class="h1">{t1}</div><div class="h2">{t2}</div></div>
+          {p_img}
+          <div class="desk-stage">
+            <div class="desk-grid">
+              <div class="mon"><b>01 · 搜资料</b><span>自动全网核查</span></div>
+              <div class="mon"><b>02 · 写代码</b><span>一键跑通工程</span></div>
+              <div class="mon"><b>03 · 剪视频</b><span>成片自动出库</span></div>
+              <div class="mon"><b>04 · 做排版</b><span>零乱码进草稿</span></div>
+              <div class="mon"><b>05 · 管运营</b><span>定时自动巡检</span></div>
+              <div class="mon" style="border-color:#E61938"><b>06 · {met}</b><span>{sub[:10]}</span></div>
+            </div>
+            <div class="ft-bar"><span>{l_lbl}</span><span style="color:#FACC15">{r_lbl}</span></div>
+          </div>
+          {badge_html}
+        </div>"""
+
+    elif sid == "gbro-dual-cards":
+        # Absorbs gbro-cover-design: Left dark crumpled pain card vs Right bright large gain card pushed forward + Bold Yellow Banner!
+        p_img = (
+            f'<img src="{portrait_uri}" style="position:absolute;left:50%;transform:translateX(-50%);bottom:120px;height:680px;object-fit:contain;z-index:2;opacity:0.94;"/>'
+            if portrait_uri
+            else ""
+        )
+        css = f"""
+        .c {{ background:#11131A; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; padding:54px 48px; }}
+        .top {{ position:relative; z-index:4; text-align:center; }}
+        .h1 {{ font-size:{int(s1*1.08)}px; font-weight:900; color:#FFFFFF; line-height:1.04; text-shadow:0 8px 28px #000; }}
+        .h2 {{ display:inline-block; margin-top:10px; background:#E61938; color:#FFFFFF; padding:6px 28px 10px; border-radius:12px; font-size:{int(s2*1.04)}px; font-weight:900; box-shadow:0 12px 34px rgba(230,25,56,0.55); }}
+        .cards {{ position:relative; z-index:5; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-top:auto; }}
+        .c-pain {{ width:410px; background:#27272A; border:3px dashed #71717A; border-radius:20px; padding:28px; transform:rotate(-6deg) scale(0.92); color:#A1A1AA; box-shadow:0 18px 40px rgba(0,0,0,0.7); }}
+        .c-pain b {{ display:inline-block; background:#3F3F46; color:#E4E4E7; padding:5px 14px; border-radius:6px; font-size:22px; margin-bottom:14px; }}
+        .c-gain {{ width:510px; background:#FFFFFF; border:5px solid #FACC15; border-radius:24px; padding:34px; transform:rotate(3deg); color:#0F172A; box-shadow:0 28px 70px rgba(230,25,56,0.45); }}
+        .c-gain b {{ display:inline-block; background:#FACC15; color:#09090B; padding:6px 16px; border-radius:8px; font-size:24px; font-weight:900; margin-bottom:14px; }}
+        """
+        body = f"""<div class="c">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 72% 72%,rgba(230,25,56,0.32),transparent 58%);"></div>
+          <div class="top"><div class="h1">{t1}</div><div class="h2">{t2}</div></div>
+          {p_img}
+          <div class="cards">
+            <div class="c-pain"><b>❌ 传统做法</b><div style="font-size:32px;font-weight:900;color:#E4E4E7;line-height:1.3">{l_lbl}</div><div style="font-size:22px;margin-top:12px">费时费力 · 反复返工</div></div>
+            <div class="c-gain"><b>✅ {met} 破局</b><div style="font-size:38px;font-weight:900;color:#C8102E;line-height:1.25">{r_lbl}</div><div style="font-size:24px;font-weight:800;color:#334155;margin-top:12px">{sub}</div></div>
+          </div>
+          {badge_html}
+        </div>"""
+
+    elif sid == "gbro-collage-yellow":
+        # Absorbs gbro + vane: Red/Blue Ripped-Paper Collage + Yellow Warning Strip + Lightning Stickers!
+        p_img = (
+            f'<img src="{portrait_uri}" style="position:absolute;right:20px;bottom:0;height:660px;object-fit:contain;z-index:3;"/>'
+            if portrait_uri
+            else ""
+        )
+        css = f"""
+        .c {{ background:#0B1E59; color:#FFFFFF; display:flex; flex-direction:column; justify-content:center; padding:64px; }}
+        .st {{ position:relative; z-index:4; width:950px; }}
+        .rip1 {{ display:inline-block; background:#FFFFFF; color:#0B1E59; padding:8px 26px; font-size:28px; font-weight:900; transform:rotate(-2deg); box-shadow:8px 8px 0 #C8102E; margin-bottom:22px; }}
+        .h1 {{ font-size:{int(s1*1.08)}px; font-weight:900; color:#FFFFFF; line-height:1.05; text-shadow:6px 6px 0 #09090B; }}
+        .h2 {{ display:inline-block; margin-top:12px; background:#FDE047; color:#09090B; padding:8px 30px 14px; font-size:{int(s2*1.12)}px; font-weight:900; line-height:1.04; transform:rotate(1.4deg); box-shadow:10px 10px 0 #C8102E; }}
+        .sb {{ margin-top:34px; display:inline-block; background:#09090B; color:#FDE047; padding:12px 28px; font-size:34px; font-weight:900; border:3px solid #FFFFFF; }}
+        .ft {{ position:absolute; left:64px; right:64px; bottom:74px; z-index:4; display:flex; justify-content:space-between; font-size:24px; font-weight:900; color:#FFFFFF; }}
         """
         body = f"""<div class="c">
           <svg style="position:absolute;inset:0;width:1080px;height:1440px;" viewBox="0 0 1080 1440">
-            <defs><linearGradient id="dl" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#C8102E"/><stop offset="100%" stop-color="#FF6B81"/></linearGradient></defs>
-            <line x1="72" y1="1180" x2="1008" y2="1180" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
-            <path d="M 72 1176 C 360 1174, 580 1168, 760 1152 C 820 1142, 868 920, 912 60" fill="none" stroke="url(#dl)" stroke-width="14" stroke-linecap="round"/>
-            <circle cx="912" cy="96" r="36" fill="rgba(255,42,75,0.34)"/><circle cx="912" cy="96" r="12" fill="#fff"/>
+            <polygon points="0,0 1080,0 1080,460 0,680" fill="#0F2D7A"/>
+            <polygon points="0,980 1080,760 1080,1440 0,1440" fill="#B91C1C"/>
+            <polygon points="910,120 960,120 935,210 985,210 900,340 925,240 875,240" fill="#FDE047"/>
           </svg>
-          <div class="top"><span style="font-size:22px;font-weight:800;color:#94A3B8;letter-spacing:3px">EXPONENTIAL CURVE</span><span class="m">{met}</span></div>
-          <div class="mid"><div class="k">▲ {kick}</div><div class="h1">{t1}</div><div class="h2">{t2}</div><div class="sb">{sub}</div></div>
-          <div class="ft"><span>{l_lbl}</span><span style="color:#FF4D6A">{r_lbl}</span></div>
+          {p_img}
+          <div class="st">
+            <div class="rip1">⚡ {kick}</div>
+            <div class="h1">{t1}</div>
+            <div class="h2">{t2}</div>
+            <div class="sb">{sub}</div>
+          </div>
+          <div class="ft"><span>{l_lbl}</span><span style="background:#FDE047;color:#09090B;padding:4px 14px">{met} · {r_lbl}</span></div>
           {badge_html}
         </div>"""
 
@@ -766,30 +839,6 @@ def build_cover_html(
           </div>
         </div>{badge_html}</div>"""
 
-    elif sid == "bloomberg-pro-desk":
-        # Bloomberg Navy + Gold Institutional Desk + Ticker Strip + Rising Gold Bar Chart
-        bars = "".join(
-            f'<rect x="{580 + i*48}" y="{1140 - (40 + i*i*9)}" width="30" height="{40 + i*i*9}" fill="{"#F5B73B" if i>=6 else "#1E40AF"}" rx="4"/>'
-            for i in range(9)
-        )
-        css = f"""
-        .c {{ background:#071630; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; }}
-        .ticker {{ background:#F5B73B; color:#071630; padding:18px 48px; font-family:"SF Mono",monospace; font-size:24px; font-weight:900; display:flex; justify-content:space-between; }}
-        .mid {{ position:relative; z-index:4; padding:0 72px; }}
-        .k {{ font-size:26px; font-weight:900; color:#38BDF8; letter-spacing:3px; margin-bottom:20px; }}
-        .h1 {{ font-size:{int(s1*1.04)}px; font-weight:900; color:#FFFFFF; line-height:1.06; }}
-        .h2 {{ font-size:{int(s2*1.08)}px; font-weight:900; color:#F5B73B; line-height:1.05; margin-top:8px; }}
-        .sb {{ margin-top:28px; display:inline-block; background:rgba(15,35,72,0.88); border:2px solid #F5B73B; padding:14px 28px; font-size:36px; font-weight:800; color:#FEF3C7; }}
-        .ft {{ position:relative; z-index:4; padding:28px 72px 64px; display:flex; justify-content:space-between; font-size:24px; font-weight:800; color:#93C5FD; border-top:2px solid rgba(245,183,59,0.35); }}
-        """
-        body = f"""<div class="c">
-          <svg style="position:absolute;inset:0;width:1080px;height:1440px;opacity:0.42" viewBox="0 0 1080 1440">{bars}</svg>
-          <div class="ticker"><span>MARKET PULSE ▲ +{met}</span><span>GLOBAL AI INDEX</span></div>
-          <div class="mid"><div class="k">▎ {kick}</div><div class="h1">{t1}</div><div class="h2">{t2}</div><div class="sb">{sub}</div></div>
-          <div class="ft"><span>{l_lbl}</span><span style="color:#F5B73B">{r_lbl}</span></div>
-          {badge_html}
-        </div>"""
-
     elif sid == "bento-apple-grid":
         # Authentic Apple Keynote 5-Tile Irregular Bento Grid Filling the Entire 3:4 Canvas!
         css = f"""
@@ -814,35 +863,6 @@ def build_cover_html(
           </div>
           <div class="tile"><div class="lbl">NEXT FRONTIER</div><div class="val" style="font-size:34px;color:#60A5FA;line-height:1.3">{r_lbl}</div></div>
           <div class="tile" style="background:#161922"><div class="lbl">TRAJECTORY</div><svg width="100%" height="130" viewBox="0 0 360 130"><path d="M10 115 L120 110 L210 95 L290 45 L345 10" fill="none" stroke="#FF2A4B" stroke-width="8" stroke-linecap="round"/><circle cx="345" cy="10" r="10" fill="#fff"/></svg></div>
-          {badge_html}
-        </div>"""
-
-    elif sid == "before-after-lightning":
-        # Extreme Left/Right Diagonal Split Contrast: Cold Desaturated Grey vs Blazing Huixin Red + White Lightning Bolt!
-        css = f"""
-        .c {{ background:#111318; display:flex; align-items:center; justify-content:center; }}
-        .sides {{ position:absolute; inset:0; display:flex; justify-content:space-between; padding:110px 58px; z-index:3; pointer-events:none; }}
-        .side-l {{ width:400px; text-align:left; }}
-        .side-r {{ width:400px; text-align:right; }}
-        .pill-l {{ display:inline-block; background:rgba(148,163,184,0.22); color:#CBD5E1; padding:8px 20px; border-radius:8px; font-size:26px; font-weight:800; }}
-        .pill-r {{ display:inline-block; background:#FFFFFF; color:#C8102E; padding:8px 20px; border-radius:8px; font-size:26px; font-weight:900; }}
-        .st {{ position:relative; z-index:5; text-align:center; width:960px; }}
-        .h1 {{ font-size:{int(s1*1.08)}px; font-weight:900; color:#FFFFFF; line-height:1.05; text-shadow:0 10px 36px rgba(0,0,0,0.95); }}
-        .h2 {{ font-size:{int(s2*1.12)}px; font-weight:900; color:#FDE047; line-height:1.05; margin-top:8px; text-shadow:0 10px 36px rgba(0,0,0,0.95); }}
-        .sb {{ margin-top:28px; display:inline-block; background:#0A0A0D; color:#FFFFFF; padding:14px 34px; border-radius:14px; border:2.5px solid #FDE047; font-size:36px; font-weight:900; }}
-        """
-        body = f"""<div class="c">
-          <svg style="position:absolute;inset:0;width:1080px;height:1440px;" viewBox="0 0 1080 1440">
-            <polygon points="0,0 590,0 470,1440 0,1440" fill="#1E2430"/>
-            <polygon points="590,0 1080,0 1080,1440 470,1440" fill="#B91C1C"/>
-            <polyline points="605,0 520,560 585,610 470,1440" fill="none" stroke="#FDE047" stroke-width="14"/>
-            <polyline points="605,0 520,560 585,610 470,1440" fill="none" stroke="#FFFFFF" stroke-width="5"/>
-          </svg>
-          <div class="sides">
-            <div class="side-l"><span class="pill-l">BEFORE</span><div style="margin-top:16px;font-size:30px;font-weight:800;color:#94A3B8">{l_lbl}</div></div>
-            <div class="side-r"><span class="pill-r">AFTER · {met}</span><div style="margin-top:16px;font-size:30px;font-weight:900;color:#FEF3C7">{r_lbl}</div></div>
-          </div>
-          <div class="st"><div class="h1">{t1}</div><div class="h2">{t2}</div><div class="sb">{sub}</div></div>
           {badge_html}
         </div>"""
 
@@ -965,18 +985,51 @@ def render_batch(presets: list[dict[str, Any]], out_dir: Path, args: argparse.Na
     return results
 
 
+def match_by_content(content: str, all_presets: list[dict[str, Any]], allow_portrait: bool) -> list[dict[str, Any]]:
+    """Smart content router: scores 24 styles against video content keywords & portrait boundary."""
+    text = (content or "").lower()
+    keyword_rules = [
+        (["教程", "workbuddy", "实操", "操作", "电脑", "skill", "插件", "工具", "部署", "cli", "代码", "自动化", "工作台", "对比"],
+         ["gbro-giant-desk", "gbro-dual-cards", "gbro-collage-yellow", "terminal-hacker-cli", "bento-apple-grid", "apple-notes-highlighter"]),
+        (["生命", "蛋白", "医学", "科学", "ai", "算力", "大模型", "芯片", "量子", "120岁", "突破"],
+         ["sci-3d-molecular", "ibm-swiss-grid", "acid-chrome-y2k", "bento-apple-grid", "klein-blue-kinetic", "economist-masthead"]),
+        (["经济", "商战", "金融", "营收", "赚钱", "变现", "财报", "公司", "裁员", "下行", "市场"],
+         ["economist-masthead", "ibm-swiss-grid", "brutalist-bleed", "classified-dossier", "vintage-news-extra", "vertical-diptych"]),
+        (["人物", "传记", "故事", "历史", "深扒", "揭秘", "真相", "内幕", "档案"],
+         ["film-35mm-letterbox", "classified-dossier", "vintage-news-extra", "vinyl-bluenote-sleeve", "vertical-diptych", "neo-tokyo-vertical"]),
+        (["心理", "哲学", "认知", "思维", "读书", "文学", "成长", "焦虑", "灵魂", "人文"],
+         ["neo-tokyo-vertical", "calligraphy-scroll", "blackout-poetry", "layered-papercraft", "risograph-overprint", "bauhaus-geometry"]),
+    ]
+    by_id = {p["id"]: p for p in all_presets}
+    chosen: list[dict[str, Any]] = []
+    for kws, ids in keyword_rules:
+        if any(k in text for k in kws):
+            for sid in ids:
+                if sid in by_id and by_id[sid] not in chosen:
+                    chosen.append(by_id[sid])
+    if not allow_portrait:
+        chosen = [p for p in chosen if not p.get("allow_portrait")] + [p for p in chosen if p.get("allow_portrait")]
+    for p in all_presets:
+        if len(chosen) >= 6:
+            break
+        if p not in chosen:
+            chosen.append(p)
+    return chosen[:6]
+
+
 def main() -> None:
     reg = load_registry()
     all_presets: list[dict[str, Any]] = reg["presets"]
     by_id = {p["id"]: p for p in all_presets}
 
-    parser = argparse.ArgumentParser(description="汇芯视频封面工坊 v3.1 · 24 套千面千骨平面设计封面引擎")
+    parser = argparse.ArgumentParser(description="汇芯视频封面工坊 v3.2 · 24 套千面千骨平面设计封面引擎")
     parser.add_argument("--list", action="store_true", help="列出全部 24 套独立平面设计风格")
     parser.add_argument("--prompt", default="", help="输出指定风格 ID 的电影级 AI 无字底图 Prompt")
     parser.add_argument("--topic", default="AI breakthroughs in life sciences", help="配合 --prompt 使用的选题")
     parser.add_argument("--style", default="", help="渲染单套风格 ID")
     parser.add_argument("--squad", choices=["A", "B", "C", "D"], default="", help="一键渲染某军团 6 套风格")
     parser.add_argument("--track", default="", help="按赛道匹配 6 套风格")
+    parser.add_argument("--content", default="", help="传入视频标题或内容摘要，自动智能调配最匹配的 6 套风格")
     parser.add_argument("--batch", type=int, default=0, help="跨军团均匀抽取 N 套对比")
     parser.add_argument("--render-all-24", action="store_true", help="一键渲染全部 24 套 + 24 宫格对比墙")
     parser.add_argument("--title-top", default="AI会帮你")
@@ -1018,6 +1071,8 @@ def main() -> None:
         targets = [by_id[args.style]]
     elif args.squad:
         targets = [p for p in all_presets if p["squad"] == args.squad]
+    elif args.content:
+        targets = match_by_content(args.content, all_presets, allow_portrait=bool(args.portrait and args.portrait.lower() not in ("none", "off", "false", "no")))
     elif args.track:
         matched = [p for p in all_presets if any(args.track in t or t in args.track for t in p["tracks"])]
         targets = (matched + [p for p in all_presets if p not in matched])[:6]
