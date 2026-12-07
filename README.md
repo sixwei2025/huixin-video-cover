@@ -2,8 +2,8 @@
 
 <img src="assets/showcase/hero-banner.jpg" alt="汇芯视频封面工坊 v3.0 — 24 套强可视化短视频封面矩阵与双画幅同步渲染引擎" width="100%" />
 
-# 汇芯视频封面工坊（24 套强可视化矩阵）
-### `huixin-video-cover` · 告别裸大字报！单条命令 9 秒直出 24 套 3:4 封面 + 16:9 居中安全区首帧
+# 汇芯视频封面工坊（24 套千面千骨平面设计矩阵）
+### `huixin-video-cover` · 彻底告别模板同质化！24 套独立平面构图骨相 × 9 秒直出 3:4 与 16:9 双画幅
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Specification-C8102E?style=flat-square)](https://agentskills.io)
 [![Runtime](https://img.shields.io/badge/Runtime-Python%203%20%C2%B7%20Playwright%20%C2%B7%20Pillow-18181B?style=flat-square)](#二一句话快速开始)
@@ -30,7 +30,7 @@ git clone https://github.com/sixwei2025/huixin-video-cover.git
 
 ## 版本记录
 
-当前版本：`v3.0.0` · 2026-12-07  
+当前版本：`v3.1.0` · 2026-12-07  
 完整变化记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
@@ -52,7 +52,8 @@ https://github.com/sixwei2025/huixin-video-cover
 
 ## 一、24 套强可视化封面全景画廊与正反对比
 
-### 1. 实测直出：24 套矩阵全景墙（`--render-all-24` 9 秒一次产出）
+### 1. 实测直出：v3.1「千面千骨」24 套独立平面构图全景墙（`--render-all-24` 9 秒一次产出）
+> 24 套风格完全独立的 HTML 构图骨架、5 种字体性格（粗黑/人文宋体/毛笔书法/等宽代码/数字）与 16+ 色彩家族——从 IBM 瑞士栅格、包豪斯三原色、国际橙粗野大字报、酸绿 Y2K、克莱因蓝、日系竖排杂志、50/50 双联画，到黑胶封套、实体门票、牛皮纸绝密档案、极客终端 CLI、Apple Bento 魔方与 iOS 备忘录荧光笔，一眼立分高下。
 
 <p align="center">
   <img src="assets/showcase/grid-24-styles.jpg" alt="汇芯视频封面工坊 v3.0 全部 24 套风格全景对比墙" width="100%" />

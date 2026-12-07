@@ -2,6 +2,12 @@
 
 All notable changes to **汇芯视频封面工坊 (`huixin-video-cover`)** will be documented in this file.
 
+## [3.1.0] - 2026-12-07
+
+### Changed (Major Visual Differentiation Overhaul)
+- **彻底废除统一居中模板，重构为 24 套「千面千骨」独立平面设计引擎**：融合 Twitter/X 平面设计师高赞分享（IBM 1969 Paul Rand 瑞士栅格、3:4 上下双联画 Diptych、极简建筑出版海报、涂黑书页）与国际经典流派（包豪斯红黄蓝几何、国际橙粗野主义大字报、酸涩荧光绿 Y2K、满屏克莱因蓝动态叠字、日系竖排宋体杂志、经济学人红顶刊、宣纸真毛笔书法、Blue Note 黑胶封套、实体锯齿门票撕口、牛皮纸绝密档案夹、35mm 电影宽银幕黑边、Risograph 错位套印、多层立体剪纸、极客黑客终端 CLI、彭博深蓝金财经大屏、Apple Bento 5 格魔方、左右闪电斜切对决、iOS 备忘录荧光笔划重点）。
+- 每套风格均拥有完全独立的 HTML 构图骨架、5 大差异化字体性格（粗黑 / 宋体 / 毛笔书法 / 等宽代码 / 宽体数字）与 16+ 撞色家族，缩略图一眼立分高下。
+
 ## [3.0.0] - 2026-12-07
 
 ### Added
