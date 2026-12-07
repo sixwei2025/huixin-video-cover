@@ -1,5 +1,12 @@
 # 更新记录
 
+## v4.1.0 · 2026-12-07
+
+- **新增抖音原生爆款封面引擎（`scripts/render_cover_douyin.py`）**：基于抖音「AI教程 / 科技科普」高赞实拍样本提炼 6 套零网页卡片味风格（`white-cartoon` 白底双层字+手绘小人、`cinema-sticker` 电影写实大片+亮黄4字贴纸、`editorial-portrait` 完整工作室实景人物摄影+无框大字、`cinema-3d` 暗黑3D大片+白金巨字、`neon-dark` 纯黑荧光黄绿巨字、`soft-gradient` 清新蓝紫柔渐变粗黑红字）。
+- **新增 AI 原画黄金 Prompt 配方库（`references/douyin-prompts-v4.1.md`）**：固化 60% 顶部留白手绘小人、电影级无字写实大片、自然光影实景人物摄影三套 Prompt 模板，彻底告别僵硬贴纸抠图与 AI 崩字。
+- **零 Playwright 强制依赖**：`render_cover_douyin.py` 直接调用本地 Chrome / Chromium 无头渲染并引用本地 Noto 字体，同步输出 `1080×1440` 竖版封面、`1920×1080` 真实居中裁切首帧与 `180×240` 手机缩略图。
+- **更新脱敏展示图**：新增 `assets/showcase/douyin-v4.1-showcase.jpg` 6 宫格实测样张；完整保留 v4.0 六类内容设计与 v3 24 套历史预设，零破坏兼容。
+
 ## v4.0.0 · 2026-12-07
 
 - 默认设计入口改为六类内容设计，旧v3命令和24个预设ID保留。

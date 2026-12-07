@@ -13,7 +13,7 @@
 > 🔴 **作者：袁六伟 · 台州汇芯**｜一人 AI 公司创业者，学员 7000+，客户 100+，得到 / 华为分享老师
 > 📮 更多 AI 工具实测与自动化实战，关注 **公众号 / 视频号：袁六伟**
 
-**当前版本 `v4.0.0` · 2026-12-07** · [CHANGELOG](CHANGELOG.md)
+**当前版本 `v4.1.0` · 2026-12-07** · [CHANGELOG](CHANGELOG.md)
 
 [实际成图](#一先看实际成图) · [快速开始](#二一句话快速开始) · [生成与检查](#三生成与检查) · [设计改进](#四这次具体改了什么) · [目录与边界](#五目录与诚实边界)
 
@@ -37,6 +37,32 @@ git clone https://github.com/sixwei2025/huixin-video-cover.git
 ```
 
 ## 一、先看实际成图
+
+### 🆕 v4.1 抖音原生爆款引擎（零网页卡片 · 实拍对标 3万~30.7万赞）
+
+![抖音原生爆款引擎实测6图](assets/showcase/douyin-v4.1-showcase.jpg)
+
+v4.1 基于抖音「AI教程 / 科技科普」高赞实拍墙提炼，**彻底砍掉方框卡片与僵硬贴纸抠图**，新增 `scripts/render_cover_douyin.py` 6 套抖音原生爆款引擎与 `references/douyin-prompts-v4.1.md` AI 无字原画/实景摄影 Prompt 配方：
+
+| 抖音风格 ID | 对标真实高赞范式 | 适用内容 |
+| --- | --- | --- |
+| `white-cartoon` | 抖音 30.7万赞白底实心/空心双层粗字 + 底部手绘小人 | AI 教程、软件保姆级实操、干货合集 |
+| `cinema-sticker` | 抖音 10万+ 电影写实/3D 大片 + 亮黄 4 字斜贴纸 + 无框白字 | 科技科普、生命科学、热点深扒 |
+| `editorial-portrait` | 完整工作室实景人物摄影（自然光影绝不贴纸）+ 胸前无框大字 | 博主本人实操教程、个人 IP 口播 |
+| `cinema-3d` | 满画幅暗黑 3D 视觉奇观 + 居中白金巨字 | 硬核科技、商业前沿、数据科普 |
+| `neon-dark` | 抖音 4.3万赞纯黑暗夜微光 + 荧光黄绿发光巨字 | 重磅教程、深度复盘、极简干货 |
+| `soft-gradient` | 抖音 4.9万赞清新天蓝紫柔渐变 + 极粗黑/汇芯红字 | 零素材极速出图、系列教程 |
+
+```bash
+# 抖音爆款引擎一键实测（使用系统 Chrome 无头渲染，零远程字体依赖）
+python3 scripts/render_cover_douyin.py --list
+python3 scripts/render_cover_douyin.py --style cinema-sticker --bg ./cinema.jpg \
+  --sticker 科学实锤 --title-top AI会帮你 --title-accent 活到120岁 --out ./covers
+python3 scripts/render_cover_douyin.py --batch \
+  --title-top WorkBuddy --title-accent 最全实战教程 --sub "（保姆级 存下吧）" --out ./covers
+```
+
+### v4.0 六类内容平面设计矩阵（完整保留）
 
 ![六类内容封面实际输出](assets/showcase/v4-six-covers.jpg)
 
